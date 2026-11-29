@@ -375,7 +375,7 @@ footer{background:var(--primary-green-dark);color:#fff;padding:3rem 1.5rem 1.5re
       <div class="menu-card-body"><h3>Churros</h3><p>Recién hechos, con azúcar y canela y un hilo de cajeta. El postre del evento.</p><button type="button" class="add-btn" data-add="churros">+ Agregar</button></div>
     </article>
   </div>
-  <p class="menu-note">¿No sabes cuánto pedir? Envíanos tu solicitud con el número de invitados y te asesoramos.</p>
+  <p class="menu-note">¿No sabes cuánto pedir? Envía tu pedido y cuéntanos por WhatsApp cuántos invitados tendrás; te asesoramos.</p>
 </section>
 
 <!-- CÓMO FUNCIONA -->
@@ -387,8 +387,8 @@ footer{background:var(--primary-green-dark);color:#fff;padding:3rem 1.5rem 1.5re
     </div>
     <div class="how-grid">
       <div class="how-step"><div class="how-num">1</div><h3>Arma tu menú</h3><p>Elige productos y cantidades en el cotizador. El mínimo por evento es de 100 piezas.</p></div>
-      <div class="how-step"><div class="how-num">2</div><h3>Envía tu solicitud</h3><p>Déjanos tus datos y la fecha. Sin pagos ni compromiso: es solo tu solicitud.</p></div>
-      <div class="how-step"><div class="how-num">3</div><h3>Te cotizamos</h3><p>Te contactamos por WhatsApp o correo con tu cotización y confirmamos los detalles.</p></div>
+      <div class="how-step"><div class="how-num">2</div><h3>Envíalo por WhatsApp</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo da enviar. Sin pagos ni compromiso.</p></div>
+      <div class="how-step"><div class="how-num">3</div><h3>Te cotizamos</h3><p>Te respondemos por WhatsApp con tu cotización y confirmamos fecha y detalles.</p></div>
     </div>
   </div>
 </section>
@@ -427,17 +427,12 @@ footer{background:var(--primary-green-dark);color:#fff;padding:3rem 1.5rem 1.5re
 
   <div class="calculator-card">
     <div class="form-success" id="form-success" role="status">
-      <i class="fa-solid fa-circle-check"></i> ¡Solicitud enviada! Revisaremos tu información y te contactaremos por WhatsApp o correo con tu cotización.
+      <i class="fa-brands fa-whatsapp"></i> ¡Abrimos WhatsApp con tu pedido! Si no se abrió, <a href="#" id="wa-retry">toca aquí</a>. Solo da enviar y te respondemos con tu cotización.
     </div>
 
-    <!-- Las respuestas llegan por correo a wrodzar@gmail.com vía FormSubmit.
-         Primer envío desde la página publicada = correo de activación a ese buzón. -->
-    <form action="https://formsubmit.co/wrodzar@gmail.com" method="POST" id="event-form" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" value="Nueva solicitud de evento - Elotes Patria">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" id="next-url" value="">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <!-- El pedido se envía SOLO por WhatsApp (sin servicios externos).
+         Al enviar se abre wa.me con el mensaje armado: saludo + productos + total. -->
+    <form id="event-form" novalidate>
 
       <h3 class="step-title"><i class="fa-solid fa-utensils"></i> 1. Elige tu menú</h3>
       <div class="progress-wrapper">
@@ -447,44 +442,8 @@ footer{background:var(--primary-green-dark);color:#fff;padding:3rem 1.5rem 1.5re
       </div>
       <div class="products-grid" id="products-grid"></div>
 
-      <hr class="divider">
-
-      <h3 class="step-title"><i class="fa-solid fa-calendar-day"></i> 2. Datos del evento</h3>
-      <div class="form-grid-2">
-        <div class="form-group"><label for="tipo_evento">Tipo de evento <span class="opt">(opcional)</span></label>
-          <select id="tipo_evento" name="Tipo_Evento">
-            <option value="">Selecciona una opción</option>
-            <option value="Boda">Boda / XV años</option>
-            <option value="Fiesta Privada / Cumpleaños">Fiesta privada / Cumpleaños</option>
-            <option value="Evento Corporativo">Evento corporativo</option>
-            <option value="Evento Gubernamental">Evento gubernamental</option>
-            <option value="Otro">Otro</option>
-          </select>
-        </div>
-        <div class="form-group"><label for="fecha">Fecha del evento <span class="opt">(opcional)</span></label><input type="date" id="fecha" name="Fecha_Evento"></div>
-      </div>
-      <div class="form-grid-2">
-        <div class="form-group"><label for="invitados">Número aproximado de invitados <span class="opt">(opcional)</span></label><input type="number" id="invitados" name="Invitados_Aprox" min="1" inputmode="numeric" placeholder="Ej. 150"><div class="guests-hint" id="guests-hint" aria-live="polite"></div></div>
-        <div class="form-group"><label for="ubicacion">Ubicación / municipio <span class="opt">(opcional)</span></label><input type="text" id="ubicacion" name="Ubicacion" placeholder="Ej. Zapopan, Jal." autocomplete="address-level2"></div>
-      </div>
-
-      <hr class="divider">
-
-      <h3 class="step-title"><i class="fa-solid fa-user"></i> 3. ¿A quién le enviamos la cotización?</h3>
-      <div class="form-grid-2">
-        <div class="form-group"><label for="nombre">Nombre completo / Empresa *</label><input type="text" id="nombre" name="Nombre_Cliente" required placeholder="Ej. Sofía Mendoza" autocomplete="name"></div>
-        <div class="form-group"><label for="telefono">WhatsApp / Teléfono *</label><input type="tel" id="telefono" name="Telefono" required placeholder="33 1234 5678" autocomplete="tel" inputmode="tel" pattern="[0-9\s\-\+\(\)]{10,}" title="Escribe al menos 10 dígitos"></div>
-      </div>
-      <div class="form-group"><label for="email">Correo electrónico <span class="opt">(opcional)</span></label><input type="email" id="email" name="email" placeholder="correo@ejemplo.com" autocomplete="email"></div>
-      <div class="form-group">
-        <label for="notas">Requerimientos especiales del lugar <span class="opt">(opcional)</span></label>
-        <textarea id="notas" name="Notas_Especiales" rows="3" placeholder="Ej. El evento es en un jardín en planta baja, requerimos montaje 1 hora antes."></textarea>
-      </div>
-
-      <input type="hidden" name="Total_Piezas_Acumuladas" id="hidden_total_pieces" value="0">
-      <input type="hidden" name="Resumen_Pedido" id="hidden_resumen" value="">
-      <button type="submit" id="btn-submit" class="btn-submit" disabled><i class="fa-solid fa-paper-plane"></i> Enviar mi solicitud</button>
-      <p class="submit-note">Sin pagos ni compromiso. Te contactamos con tu cotización.</p>
+      <button type="submit" id="btn-submit" class="btn-submit" disabled><i class="fa-brands fa-whatsapp"></i> Enviar mi pedido por WhatsApp</button>
+      <p class="submit-note">Se abre WhatsApp con tu pedido ya escrito. Sin pagos ni compromiso.</p>
     </form>
   </div>
 </section>
@@ -510,7 +469,7 @@ footer{background:var(--primary-green-dark);color:#fff;padding:3rem 1.5rem 1.5re
 <script>
 /* ===== PRODUCTOS: única fuente de verdad del cotizador =====
    id     → coincide con data-add="" de las tarjetas del menú
-   field  → nombre de la columna que llega al correo
+   field  → nombre interno del contador
    step   → cuánto suma/quita cada clic (cada unidad = 1 pieza para el mínimo)
    min    → (opcional) mínimo propio del producto: el primer + salta a ese número
    Para agregar un producto: añade una línea aquí + su tarjeta en el menú. */
@@ -579,13 +538,10 @@ function updateTotals() {
   const total = PRODUCTOS.reduce((s, p) => s + itemCounts[p.id], 0);
   const msg = document.getElementById('status-message');
   const btn = document.getElementById('btn-submit');
-  document.getElementById('hidden_total_pieces').value = total;
-  document.getElementById('hidden_resumen').value =
-    PRODUCTOS.filter(p => itemCounts[p.id] > 0).map(p => `${p.name}: ${itemCounts[p.id]}`).join(' | ');
   document.getElementById('pieces-count').textContent = `${total} / ${MINIMO} piezas`;
   document.getElementById('progress-fill').style.width = Math.min(total / MINIMO * 100, 100) + '%';
   if (total >= MINIMO) {
-    msg.innerHTML = `<i class="fa-solid fa-circle-check"></i> ¡Listo! Completa los datos del evento y envía tu solicitud (${total} piezas).`;
+    msg.innerHTML = `<i class="fa-solid fa-circle-check"></i> ¡Listo! Envía tu pedido por WhatsApp (${total} piezas).`;
     btn.disabled = false;
   } else if (total === 0) {
     msg.innerHTML = `<i class="fa-solid fa-seedling"></i> Agrega productos con el botón +. Mínimo ${MINIMO} piezas.`;
@@ -594,14 +550,39 @@ function updateTotals() {
     msg.innerHTML = `<i class="fa-solid fa-circle-chevron-up"></i> ¡Vas muy bien! Te faltan ${MINIMO - total} piezas.`;
     btn.disabled = true;
   }
-  updateGuestsHint(total);
 }
 
-/* Referencia informativa invitados vs piezas (no impone reglas) */
-function updateGuestsHint(total) {
-  const inv = Number(document.getElementById('invitados').value) || 0;
-  const el = document.getElementById('guests-hint');
-  el.textContent = inv > 0 ? `Llevas ${total} piezas para ${inv} invitados.` : '';
+/* ===== ENVÍO POR WHATSAPP =====
+   Arma el mensaje: saludo oficial + productos con cantidad + total, y abre wa.me */
+const WA_NUMERO = '523311130209';
+const WA_SALUDO = 'Hola! quiero invitar a Elotes Patria a mi evento';
+
+function urlPedidoWhatsApp() {
+  const elegidos = PRODUCTOS.filter(p => itemCounts[p.id] > 0);
+  const total = elegidos.reduce((s, p) => s + itemCounts[p.id], 0);
+  const lineas = [
+    WA_SALUDO,
+    '',
+    'Mi pedido:',
+    ...elegidos.map(p => `- ${p.name}: ${itemCounts[p.id]} pzas`),
+    '',
+    `Total: ${total} piezas`
+  ];
+  return `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(lineas.join('\n'))}`;
+}
+
+function enviarPorWhatsApp(e) {
+  e.preventDefault();
+  const total = PRODUCTOS.reduce((s, p) => s + itemCounts[p.id], 0);
+  if (total < MINIMO) return;
+  const url = urlPedidoWhatsApp();
+  track('Lead', {value: total});
+  const ok = document.getElementById('form-success');
+  document.getElementById('wa-retry').href = url;
+  ok.classList.add('show');
+  const w = window.open(url, '_blank');
+  if (w) w.opener = null;
+  else location.href = url;   // si el navegador bloquea la pestaña nueva, abre en la misma
 }
 
 /* Tarjetas del menú → suman al cotizador */
@@ -617,10 +598,9 @@ function initMenuAdd() {
   }));
 }
 
-/* Tarjetas de tipo de evento → preseleccionan el formulario */
+/* Tarjetas de tipo de evento → llevan al cotizador */
 function initEventos() {
   document.querySelectorAll('[data-evento]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('tipo_evento').value = b.dataset.evento;
     document.getElementById('cotizador').scrollIntoView({behavior: 'smooth'});
   }));
 }
@@ -717,23 +697,9 @@ initEventos();
 initNav();
 if (renderGaleria()) initCarrusel();
 updateTotals();
-document.getElementById('invitados').addEventListener('input', () => updateGuestsHint(PRODUCTOS.reduce((s, p) => s + itemCounts[p.id], 0)));
 document.getElementById('year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-track="wa"]').forEach(a => a.addEventListener('click', () => track('Contact', {method: 'whatsapp'})));
-document.getElementById('event-form').addEventListener('submit', () => track('Lead', {value: Number(document.getElementById('hidden_total_pieces').value)}));
-
-// La fecha del evento no puede ser pasada
-const hoy = new Date();
-hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
-document.getElementById('fecha').min = hoy.toISOString().slice(0, 10);
-
-// Al enviar, FormSubmit regresa a esta misma página con ?enviado=1
-document.getElementById('next-url').value = location.origin + location.pathname + '?enviado=1#cotizador';
-if (new URLSearchParams(location.search).get('enviado') === '1') {
-  const ok = document.getElementById('form-success');
-  ok.classList.add('show');
-  ok.scrollIntoView({behavior: 'smooth', block: 'center'});
-}
+document.getElementById('event-form').addEventListener('submit', enviarPorWhatsApp);
 </script>
 </body>
 </html>
